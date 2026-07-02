@@ -1,7 +1,5 @@
 # Reporting Security Issues
 
-If you discover a security issue in IdentityServer, please report it by sending an email to contact@identityserver.io
+Please report security issues privately by emailing Mobwiz at mobwiz@hotmail.com.
 
-This will allow us to assess the risk, and make a fix available before we add a bug report to the GitHub repository.
-
-Thanks!
+Do not open a public GitHub issue for suspected vulnerabilities. We will assess the report and coordinate disclosure when a fix or mitigation is available.

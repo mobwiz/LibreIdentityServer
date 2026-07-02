@@ -1,11 +1,13 @@
 ---
 name: Question
-about: This repo is not maintained anyone. All new work happens under the new organization https://github.com/DuendeSoftware.
+about: Ask a LibreIdentityServer usage or maintenance question.
 labels: question
 ---
 
-<!--
-  ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️
-This repo is not maintained anyone. All new work happens under the new organization: https://github.com/DuendeSoftware.
-  ⚠️ ⚠️ ⚠️ ⚠️ ⚠️ ⚠️
--->
+## Question
+
+Describe what you are trying to do and what is unclear.
+
+## Context
+
+Include package versions, target framework, and any relevant configuration.
