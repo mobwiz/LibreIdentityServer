@@ -1,2 +1,4 @@
-dotnet nuget push .\nuget\IdentityServer4.8.0.2.nupkg -k 702434ac-b407-33e7-9552-b2b516f0b05e -s https://nexus.wul.ai/repository/nuget-hosted-uibot/
-dotnet nuget push .\nuget\IdentityServer4.Storage.8.0.2.nupkg -k 702434ac-b407-33e7-9552-b2b516f0b05e -s https://nexus.wul.ai/repository/nuget-hosted-uibot/
+@echo off
+echo Publishing is intentionally disabled until Mobwiz NuGet ownership and package signing are configured.
+echo See docs\RELEASE.md.
+exit /b 1

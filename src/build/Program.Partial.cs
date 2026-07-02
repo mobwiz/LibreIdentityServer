@@ -10,7 +10,6 @@ namespace build
     {
         private const string packOutput = "./artifacts";
         private const string packOutputCopy = "../../nuget";
-        private const string envVarMissing = " environment variable is missing. Aborting.";
 
         private static class Targets
         {
@@ -38,7 +37,7 @@ namespace build
 
             Target(Targets.SignBinary, DependsOn(Targets.Build), () =>
             {
-                Sign("./src/bin/Release", "*.dll");
+                Sign();
             });
 
             Target(Targets.Test, DependsOn(Targets.Build), () =>
@@ -63,7 +62,7 @@ namespace build
 
             Target(Targets.SignPackage, DependsOn(Targets.Pack), () =>
             {
-                Sign(packOutput, "*.nupkg");
+                Sign();
             });
 
             Target(Targets.CopyPackOutput, DependsOn(Targets.Pack), () =>
@@ -82,23 +81,12 @@ namespace build
 
             Target("sign", DependsOn(Targets.SignBinary, Targets.Test, Targets.SignPackage, Targets.CopyPackOutput));
 
-            RunTargetsAndExit(args, ex => ex is SimpleExec.NonZeroExitCodeException || ex.Message.EndsWith(envVarMissing), Prefix);
+            RunTargetsAndExit(args, ex => ex is SimpleExec.NonZeroExitCodeException || ex is NotSupportedException, Prefix);
         }
 
-        private static void Sign(string path, string searchTerm)
+        private static void Sign()
         {
-            var signClientSecret = Environment.GetEnvironmentVariable("SignClientSecret");
-
-            if (string.IsNullOrWhiteSpace(signClientSecret))
-            {
-                throw new Exception($"SignClientSecret{envVarMissing}");
-            }
-
-            foreach (var file in Directory.GetFiles(path, searchTerm, SearchOption.AllDirectories))
-            {
-                Console.WriteLine($"  Signing {file}");
-                Run("dotnet", $"SignClient sign -c ../../signClient.json -i {file} -r sc-ids@dotnetfoundation.org -s \"{signClientSecret}\" -n 'IdentityServer4'", noEcho: true);
-            }
+            throw new NotSupportedException("Signing is not configured for LibreIdentityServer yet. See docs/RELEASE.md.");
         }
     }
 }
