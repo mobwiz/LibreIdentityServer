@@ -2,6 +2,7 @@
 // Licensed under the Apache License, Version 2.0. See LICENSE in the project root for license information.
 
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace IdentityServer4.Stores.Serialization
 {
@@ -17,10 +18,26 @@ namespace IdentityServer4.Stores.Serialization
         {
             _settings = new JsonSerializerOptions
             {
-                // ContractResolver = new CustomContractResolver()                
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver
+                {
+                    Modifiers = { IgnoreReadOnlyProperties }
+                }
             };
             _settings.Converters.Add(new ClaimConverter());
             _settings.Converters.Add(new ClaimsPrincipalConverter());
+        }
+
+        private static void IgnoreReadOnlyProperties(JsonTypeInfo typeInfo)
+        {
+            if (typeInfo.Kind != JsonTypeInfoKind.Object) return;
+
+            for (var i = typeInfo.Properties.Count - 1; i >= 0; i--)
+            {
+                if (typeInfo.Properties[i].Set == null)
+                {
+                    typeInfo.Properties.RemoveAt(i);
+                }
+            }
         }
 
         /// <summary>
