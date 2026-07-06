@@ -8,7 +8,7 @@
         <Authors>Mobwiz</Authors>
         <AssemblyName>IdentityServer4</AssemblyName>
         <PackageTags>OAuth2;OAuth 2.0;OpenID Connect;Security;Identity;IdentityServer;LibreIdentityServer</PackageTags>
-        <PackageIcon>icon.jpg</PackageIcon>
+        <PackageIcon>icon.png</PackageIcon>
         <PackageProjectUrl>https://github.com/mobwiz/LibreIdentityServer</PackageProjectUrl>
         <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
         <PackageReleaseNotes>https://github.com/mobwiz/LibreIdentityServer/releases</PackageReleaseNotes>
@@ -19,6 +19,8 @@
         <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <!-- Embed source files that are not tracked by the source control manager to the PDB -->
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
         <!-- Include PDB in the built .nupkg -->
         <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
 
@@ -35,7 +37,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Include="../../../icon.jpg" Pack="true" Visible="false" PackagePath="" />
+        <None Include="../../../icon.png" Pack="true" Visible="false" PackagePath="" />
         <None Include="../../../README.md" Pack="true" Visible="false" PackagePath="" />
     </ItemGroup>
 

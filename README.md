@@ -37,11 +37,12 @@ Packages are copied to `./nuget`.
 After `./build.ps1 quick`, inspect the packages:
 
 ```powershell
+Get-ChildItem .\nuget\*.nupkg, .\nuget\*.snupkg
 dotnet nuget verify --all .\nuget\Libre.IdentityServer4.Storage.8.0.2.nupkg
 dotnet nuget verify --all .\nuget\Libre.IdentityServer4.8.0.2.nupkg
 ```
 
-Unsigned local packages are expected to report `NU3004` until Mobwiz package signing is configured.
+Unsigned local packages are expected to report `NU3004` unless Mobwiz package author-signing is configured.
 
 ## Notices
 
